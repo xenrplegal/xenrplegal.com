@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xen Legal • RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a84ff;
+      --primary-dark: #0855a8;
+      --accent: #ff2d55;
+      --dark: #0a0a0e;
+      --glass: rgba(15, 25, 45, 0.65);
+      --text: #e0e7ff;
+      --text-muted: #a5b4fc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background 0.8s ease;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(45deg, #0f172a, #1e293b, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientShift 18s ease infinite;
+      z-index: -2;
+      opacity: 0.7;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(10, 20, 40, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(10,132,255,0.22);
+      padding: 1.1rem 5%;
+    }
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--primary);
+      letter-spacing: 2.8px;
+      text-shadow: 0 0 24px rgba(10,132,255,0.8);
+      transition: all 0.5s ease;
+    }
+    body.ems-mode .logo { color: #ff4d4d; text-shadow: 0 0 28px #ff4d4d, 0 0 50px #cc0000; }
+    body.doj-mode .logo { color: #ffaa00; text-shadow: 0 0 28px #ffaa00, 0 0 50px #cc8800; }
+    body.lspd-mode .logo { color: #0a84ff; text-shadow: 0 0 28px #0a84ff, 0 0 50px #0855a8; }
+
+    .hero-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15.5rem;
+      color: #0a84ff;
+      letter-spacing: 7px;
+      display: inline-block;
+      margin-bottom: 2.2rem;
+      line-height: 0.9;
+      overflow: visible;
+      white-space: nowrap;
+      border: none !important;
+    }
+
+    #heroText {
+      width: 0;
+      border-right: 4px solid transparent;
+      animation: typing 2.3s steps(10) forwards 0.6s;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to   { width: 100% }
+    }
+
+    #heroText.complete {
+      border: none !important;
+      animation: cleanNeonPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes cleanNeonPulse {
+      0%, 100% {
+        text-shadow: 0 0 6px #0a84ff99, 0 0 12px #0a84ff55, 0 0 18px #0a84ff22;
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        text-shadow: 0 0 14px #3b82f6ff, 0 0 24px #3b82f6bb, 0 0 32px #3b82f677;
+        opacity: 0.97;
+        transform: scale(1.004);
+      }
+    }
+
+    @media (max-width: 1024px) { .hero-logo { font-size: 7.8rem; letter-spacing: 5px; } }
+    @media (max-width: 768px)  { .hero-logo { font-size: 6.2rem; letter-spacing: 4px; } }
+    @media (max-width: 480px)  { .hero-logo { font-size: 4.9rem; letter-spacing: 3px; } }
+
+    .hero-buttons a {
+      font-size: 1.4rem;
+      padding: 1.1rem 3.6rem;
+    }
+
+    .nav-links a, .unit-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 2.6rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .unit-link:hover { color: var(--primary); text-shadow: 0 0 14px var(--primary); }
+    .ems-link { color: #ff4d4d; text-shadow: 0 0 12px #ff4d4d; }
+    .doj-link { color: #ffaa00; text-shadow: 0 0 12px #ffaa00; }
+    .lspd-link { color: #0a84ff; text-shadow: 0 0 12px #0a84ff; }
+    main { padding-top: 9rem; min-height: 100vh; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .home-hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(74,144,255,0.18) 0%, transparent 60%);
+      animation: softPulse 14s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes softPulse {
+      0%,100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.85; }
+    }
+    .btn, .apply-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 1.4rem 4.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin: 1rem;
+      transition: all 0.4s;
+      box-shadow: 0 0 40px rgba(10,132,255,0.6);
+      text-align: center;
+    }
+    .btn:hover, .apply-btn:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 20px 60px rgba(10,132,255,0.9); }
+    .btn-outline { background: transparent; border: 2.5px solid var(--primary); color: var(--primary); }
+
+    .stat-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(10,132,255,0.2);
+      border-radius: 16px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      transition: 0.4s;
+    }
+    .stat-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(10,132,255,0.25);
+    }
+    .stat-number { font-size: 3.4rem; font-weight: 800; color: var(--primary); margin-bottom: 0.6rem; }
+    .section-title {
+      text-align: center;
+      font-size: 4rem;
+      margin: 5rem 0 3rem;
+      color: var(--primary);
+      text-shadow: 0 0 30px rgba(10,132,255,0.4);
+    }
+    body.ems-mode .section-title,
+    body.doj-mode .section-title {
+      text-shadow: 0 0 35px rgba(255, 255, 255, 0.12), 0 0 60px var(--primary);
+      letter-spacing: 1.5px;
+    }
+    .unit-detail-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(10,132,255,0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    body.ems-mode .unit-detail-card {
+      border-color: rgba(255, 77, 77, 0.25);
+      box-shadow: 0 8px 32px rgba(200, 0, 0, 0.15);
+    }
+    body.doj-mode .unit-detail-card {
+      border-color: rgba(255, 170, 0, 0.25);
+      box-shadow: 0 8px 32px rgba(200, 140, 0, 0.15);
+    }
+    .unit-detail-card h3 { color: var(--primary); font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .unit-detail-card ul { list-style-type: disc; padding-left: 1.8rem; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+    .lspd-content { max-width: 1100px; margin: 0 auto; padding: 2rem 5%; }
+    .lspd-content .unit-detail-card { margin: 1.5rem 0; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      padding: 0 5%;
+      max-width: 1400px;
+      margin: 0 auto 8rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(10,132,255,0.4);
+    }
+    .gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-caption {
+      padding: 1rem;
+      text-align: center;
+      background: rgba(10,20,40,0.7);
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .captain-rozet {
+      margin: 1rem auto;
+      max-width: 700px;
+    }
+    .captain-rozet .rozet-container {
+      background: linear-gradient(90deg, rgba(10,132,255,0.75), rgba(8,85,168,0.65));
+      color: white;
+      padding: 1.1rem 2.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 0 25px rgba(10,132,255,0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 1rem;
+      transition: all 0.3s;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border: 1px solid rgba(10,132,255,0.35);
+    }
+    .captain-rozet .rozet-container:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 40px rgba(10,132,255,0.7);
+    }
+    .captain-rozet .rozet-num {
+      background: rgba(255,255,255,0.25);
+      padding: 0.55rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      min-width: 85px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .back-btn {
+      display: block;
+      width: fit-content;
+      margin: 5rem auto;
+      padding: 1.2rem 4rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .back-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(10,132,255,0.6);
+    }
+    footer {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: rgba(0,0,0,0.45);
+      border-top: 1px solid rgba(10,132,255,0.15);
+      color: var(--text-muted);
+    }
+    .discord-links {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .discord-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(10,132,255,0.3);
+      background: rgba(10,132,255,0.08);
+      transition: all 0.3s;
+    }
+    .discord-links a:hover {
+      background: rgba(10,132,255,0.2);
+      box-shadow: 0 0 25px rgba(10,132,255,0.4);
+      transform: translateY(-3px);
+    }
+    body.ems-mode { --primary: #ff4d4d; --primary-dark: #cc0000; background: #140000; --primary-rgb: 255,77,77; }
+    body.doj-mode { --primary: #ffaa00; --primary-dark: #cc8800; background: #140f00; --primary-rgb: 255,170,0; }
+    body.lspd-mode { --primary: #0a84ff; --primary-dark: #0855a8; background: #0a0a0e; --primary-rgb: 10,132,255; }
+    .siren-overlay { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0; transition: opacity 0.4s; }
+    body.lspd-mode .siren-overlay { opacity: 0.12; animation: policeSiren 6s infinite; }
+    body.ems-mode .siren-overlay { opacity: 0.14; animation: emsSiren 5.5s infinite; }
+    body.doj-mode .siren-overlay { opacity: 0.11; animation: dojSiren 7s infinite; }
+    @keyframes policeSiren { 0%,100% { filter: hue-rotate(0deg) brightness(1); } 25% { filter: hue-rotate(200deg) brightness(1.3); } 50% { filter: hue-rotate(320deg) brightness(1.4); } 75% { filter: hue-rotate(140deg) brightness(1.2); } }
+    @keyframes emsSiren { 0%,100% { opacity: 0.14; } 20% { opacity: 0.28; } 40% { opacity: 0.14; } 60% { opacity: 0.26; } 80% { opacity: 0.14; } }
+    @keyframes dojSiren { 0%,100% { filter: hue-rotate(40deg) brightness(1); } 33% { filter: hue-rotate(20deg) brightness(1.4); } 66% { filter: hue-rotate(60deg) brightness(1.3); } }
+
+    .units-overview {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--primary-rgb, 10,132,255), 0.3);
+      border-radius: 20px;
+      padding: 3.2rem 2.8rem;
+      max-width: 1200px;
+      margin: 4.5rem auto;
+      text-align: center;
+    }
+    .units-overview h2 { font-size: 3.2rem; margin-bottom: 2.8rem; color: var(--primary); }
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+    .unit-box {
+      background: rgba(10, 20, 40, 0.4);
+      border: 1px solid rgba(var(--primary-rgb, 10,132,255), 0.25);
+      border-radius: 16px;
+      padding: 1.8rem 1.6rem;
+      transition: all 0.4s;
+      text-align: center;
+    }
+    .unit-box:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 35px rgba(var(--primary-rgb, 10,132,255), 0.3);
+    }
+    .unit-box h3 { color: var(--primary); font-size: 2.1rem; margin-bottom: 0.9rem; }
+    .unit-box p {
+      margin-bottom: 1.2rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+    .unit-detail-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .unit-detail-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 1024px) {
+      .units-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .units-grid { grid-template-columns: 1fr; }
+    }
+
+    .faq-accordion {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--glass);
+      border: 1px solid rgba(10,132,255,0.25);
+      transition: all 0.3s;
+    }
+    .faq-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 25px rgba(10,132,255,0.2);
+    }
+    .faq-question {
+      padding: 1.2rem 1.8rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .faq-question::after {
+      content: '▼';
+      position: absolute;
+      right: 1.8rem;
+      transition: transform 0.3s;
+    }
+    .faq-item.active .faq-question::after {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.8rem;
+      transition: all 0.4s ease;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 600px;
+      padding: 1.5rem 1.8rem;
+    }
+
+    .why-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 5rem auto;
+      max-width: 1200px;
+      padding: 0 5%;
+    }
+    .why-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(10,132,255,0.25);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+    .why-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 50px rgba(10,132,255,0.3);
+    }
+    .why-icon {
+      font-size: 3.8rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      text-shadow: 0 0 20px rgba(10,132,255,0.5);
+    }
+    .recent-news {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 5%;
+    }
+    .news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);     /* Tam 3 eşit sütun */
+  gap: 2rem;                                 /* Kartlar arası boşluk */
+  padding: 0 5%;                             /* Kenarlardan boşluk */
+  max-width: 1400px;                         /* Çok geniş ekranlarda taşmasın */
+  margin: 0 auto 6rem;                       /* Ortalanmış ve alttan boşluk */
+}
+
+/* Tablet ekranlarda (1024px ve altı) 2 sütun olsun */
+@media (max-width: 1024px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Telefon ekranlarda (640px ve altı) tek sütun (üst üste) */
+@media (max-width: 640px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+    .news-card {
+      background: var(--glass);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(var(--primary-rgb,10,132,255),0.2);
+      transition: all 0.35s;
+    }
+    .news-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(10,132,255,0.25);
+    }
+    .news-img-placeholder {
+      height: 180px;
+      background: linear-gradient(135deg, rgba(10,132,255,0.15), rgba(8,85,168,0.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--primary);
+      text-align: center;
+      padding: 1rem;
+    }
+    .news-content {
+      padding: 1.6rem;
+    }
+    .news-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0,0,0,0.94);
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox.show {
+  display: flex;
+  opacity: 1;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 20px;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8), 0 0 20px rgba(10,132,255,0.3);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.close-lightbox {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 50px;
+  height: 50px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  font-size: 38px;
+  font-weight: bold;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255,45,85,0.4);
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.close-lightbox:hover {
+  background: #ff2d55;
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 0 30px #ff2d55aa;
+}
+
+/* Resimlere hover efekti (isteğe bağlı ama güzel durur) */
+.gallery-item img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+  box-shadow: 0 15px 40px rgba(10,132,255,0.4);
+}
+
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  background: #0a0a0e;               /* senin sitenin koyu arka planı */
+  z-index: 999999;                   /* her şeyin en üstünde olsun */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.7s ease-in-out 0.1s; /* yavaşça solsun */
+}
+
+#preloader.hidden {
+  opacity: 0;
+  pointer-events: none;              /* gizlendikten sonra tıklanmasın */
+}
+
+.loader-container {
+  text-align: center;
+  color: #0a84ff;                    /* senin ana mavi rengin */
+}
+
+.loader-spinner {
+  width: 90px;
+  height: 90px;
+  border: 10px solid rgba(10, 132, 255, 0.18);  /* hafif mavi halka */
+  border-top: 10px solid #0a84ff;               /* dönen kısım parlak mavi */
+  border-radius: 50%;
+  animation: spin 1.15s linear infinite;
+  margin: 0 auto 30px auto;
+}
+
+.loader-text {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(10,132,255,0.5);
+  opacity: 0.92;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Küçük ekranlar için küçültme (mobil uyum) */
+@media (max-width: 768px) {
+  .loader-spinner {
+    width: 70px;
+    height: 70px;
+    border-width: 8px;
+  }
+  .loader-text {
+    font-size: 1.35rem;
+    letter-spacing: 1.6px;
+  }
+}
+  /* En alttaki stats kutucuklarını yan yana yapalım */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);     /* Tam 4 eşit sütun (kutucuk sayısı kadar) */
+  gap: 1.6rem;                               /* kutular arası boşluk */
+  max-width: 1200px;                         /* çok geniş ekranlarda taşmasın */
+  margin: 5rem auto 4rem auto !important;    /* ortala + üst/alt boşluk (inline style'ı ezer) */
+  padding: 0 1rem;
+}
+
+/* Her kutucuğun daha düzgün durması için */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;                         /* kutular aynı yükseklikte olsun */
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid rgba(10,132,255,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.stat-card .stat-number {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.stat-card div:last-child {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* Hover efekti (isteğe bağlı ama çok havalı durur) */
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(10,132,255,0.3);
+  border-color: var(--primary);
+}
+
+/* Tablet ekranlarda 2 sütun olsun */
+@media (max-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Telefon ekranlarda tek sütun (üst üste) */
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 0 0.8rem;
+  }
+}
+  </style>
+</head>
+<body>
+<!-- Yükleme Ekranı (Preloader) -->
+<div id="preloader">
+  <div class="loader-container">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Xen RP Legal Yükleniyor...</div>
+  </div>
+</div>
+
+  <div class="siren-overlay"></div>
+  <header>
+    <nav>
+      <div class="logo" id="dynamic-logo">XEN LEGAL</div>
+      <div class="nav-links">
+        <a onclick="showPage('home')">Ana Sayfa</a>
+        <a onclick="showPage('gallery')">Galeri</a>
+        <a onclick="showPage('personnel')">Personeller</a>
+        <a onclick="showPage('media')">Medya & Press</a>
+        <a onclick="showPage('faq')">SSS</a>
+        <a onclick="showUnit('lspd')" class="unit-link lspd-link">LSPD</a>
+        <a onclick="showUnit('ems')" class="unit-link ems-link">EMS</a>
+        <a onclick="showUnit('doj')" class="unit-link doj-link">DOJ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Ana Sayfa -->
+    <div id="home-page" class="page active">
+      <section class="home-hero">
+        <div>
+          <h1 class="hero-logo"><span id="heroText"></span></h1>
+          <p style="font-size:1.5rem; color:#a5b4fc; margin:1.5rem 0 3.5rem; max-width:780px; margin-left:auto; margin-right:auto; line-height:1.4;">
+            Los Santos'un en disiplinli ve gerçekçi rol yapma topluluğu
+          </p>
+          <div class="hero-buttons" style="margin:2rem 0 4rem;">
+            <a href="fivem://connect/play.xenroleplay.com" class="btn">Oyuna Bağlan</a>
+            <a href="https://discord.gg/xenrp" class="btn btn-outline">Discord Sunucusu</a>
+          </div>
+          <p style="font-size:1.6rem; color:#88a4ff; letter-spacing:1.8px; opacity:0.92;">
+            play.xenroleplay.com
+          </p>
+        </div>
+      </section>
+
+      <section style="padding:7rem 8% 4rem; max-width:1280px; margin:0 auto; text-align:center;">
+        <h2 style="font-size:3.8rem; margin-bottom:2.5rem; color:var(--primary);">Xen Legal'e Hoş Geldiniz</h2>
+        <p style="font-size:1.35rem; line-height:1.9; max-width:980px; margin:0 auto 5rem; color:var(--text-muted);">
+          Xen Legal, Los Santos Polis Departmanı (LSPD), Acil Sağlık Hizmetleri (EMS) ve Adalet Bakanlığı (DOJ) birimleriyle 
+          <strong>gerçekçi, disiplinli ve kaliteli roleplay</strong> deneyimi sunar. Burada önemli olan sadece oynamak değil, 
+          <strong>rolünüzü en iyi şekilde yaşamaktır</strong>. Hiyerarşi, saygı, prosedür ve gerçekçilik bizim temel taşlarımızdır.
+        </p>
+
+        <div class="units-overview">
+          <h2>Birimlerimiz</h2>
+          <div class="units-grid">
+            <div class="unit-box">
+              <h3>🚔 LSPD</h3>
+              <p>Devriye, trafik denetimi, SWAT operasyonları, suçla mücadele</p>
+              <a onclick="showUnit('lspd')" class="unit-detail-btn">Detayları Gör</a>
+            </div>
+            <div class="unit-box">
+              <h3>🚑 EMS</h3>
+              <p>Acil müdahale, hasta kurtarma, sahra tıbbi bakımı</p>
+              <a onclick="showUnit('ems')" class="unit-detail-btn">Detayları Gör</a>
+            </div>
+            <div class="unit-box">
+              <h3>⚖️ DOJ</h3>
+              <p>Mahkeme süreçleri, savcılık, avukatlık, adalet sistemi</p>
+              <a onclick="showUnit('doj')" class="unit-detail-btn">Detayları Gör</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-section">
+          <div class="why-card">
+            <div class="why-icon">🛡️</div>
+            <h3>Gerçekçi RP Kültürü</h3>
+            <p>Metagaming, powergaming ve failRP'ye sıfır tolerans. Sadece kaliteli rol oynayanlar burada kalır.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">📋</div>
+            <h3>Disiplin & Hiyerarşi</h3>
+            <p>Net rütbe sistemi, shift raporları, eğitim programları ve profesyonel yönetim anlayışı.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">👥</div>
+            <h3>Aktif & Samimi Topluluk</h3>
+            <p>24/7 aktif oyuncular, düzenli etkinlikler ve Discord'da her zaman destek.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🎯</div>
+            <h3>Sürekli Gelişim</h3>
+            <p>Yeni senaryolar, eğitimler, birim içi terfiler ve topluluk geri bildirimleriyle sürekli iyileşiyoruz.</p>
+          </div>
+        </div>
+
+        <div class="recent-news">
+          <h2 class="section-title" style="margin-bottom:3.5rem;">Son Aktiviteler</h2>
+          <div class="news-grid">
+            <div class="news-card">
+              <div class="news-img-placeholder">SWAT Operasyonu "Kırmızı Şafak" – 12 şüpheli yakalandı</div>
+              <div class="news-content">
+                <div class="news-date">15 Şubat 2026</div>
+                <h4>LSPD SWAT ekibi büyük operasyonu başarıyla tamamladı</h4>
+                <p style="font-size:0.98rem; color:var(--text-muted);">Rehine kurtarma ve ağır silahlı çatışma...</p>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img-placeholder">EMS – 3 katlı düşüşten mucizevi kurtarma</div>
+              <div class="news-content">
+                <div class="news-date">10 Şubat 2026</div>
+                <h4>18 dakikada hastaneye ulaştırıldı</h4>
+                <p style="font-size:0.98rem; color:var(--text-muted);">Ağır yaralı motosiklet sürücüsü hayata tutundu.</p>
+              </div>
+            </div>
+            <div class="news-card">
+              <div class="news-img-placeholder">Yüksek Profilli Dava Sonucu</div>
+              <div class="news-content">
+                <div class="news-date">8 Şubat 2026</div>
+                <h4>25 yıl ağırlaştırılmış hapis cezası</h4>
+                <p style="font-size:0.98rem; color:var(--text-muted);">Organize suç liderine DOJ tarafından verilen karar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" style="margin:7rem auto 4rem;">
+          <div class="stat-card"><div class="stat-number">24/7</div><div>Aktif Rol Yapma</div></div>
+          <div class="stat-card"><div class="stat-number" id="playerCount">—</div><div>Online Oyuncu</div></div>
+          <div class="stat-card"><div class="stat-number">Real</div><div>Disiplinli Sistem</div></div>
+          <div class="stat-card"><div class="stat-number">Xen</div><div>Legal Ailesi</div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LSPD Sayfası -->
+    <div id="lspd-page" class="page">
+      <div class="lspd-content">
+        <h2 class="section-title" style="margin-top:4rem;">Los Santos Police Department</h2>
+
+        <h3 style="font-size:2.2rem; margin:3rem 0 1.5rem; text-align:center;">LSPD Kuralları</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem;">
+          <p style="text-align:center; margin-bottom:1.5rem;">Xen RP LSPD departmanında gerçekçi ve kaliteli rol yapabilmek için aşağıdaki kurallara uymalısınız:</p>
+          <ul>
+            <li>Metagaming (OOC bilgi kullanımı) ve powergaming (gerçek dışı hareketler) yasaktır.</li>
+            <li>Realistic RP zorunludur: Polis memuru gibi konuşun, hareket edin ve karar verin.</li>
+            <li>Kovalamaca ve silah kullanımı sadece gerçekçi durumlarda yapılabilir (ölümcül güç için rapor zorunlu).</li>
+            <li>Shift sırasında /me, /do ve /ooc komutlarını doğru kullanın.</li>
+            <li>FailRP (rol kırıcı davranış) ve toxic davranışlara sıfır tolerans.</li>
+            <li>Departman içi saygı ve hiyerarşi zorunludur – üstlere saygı gösterin.</li>
+            <li>Shift sonunda rapor yazma zorunluluğu vardır.</li>
+            <li>Discord kurallarına ve sunucu genel kurallarına uyun.</li>
+          </ul>
+          <p style="margin-top:1.5rem; text-align:center; font-style:italic; color:var(--text-muted);">
+            Kurallara uymayanlar uyarı, ceza veya departmandan çıkarılabilir.
+          </p>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:5rem 0 2rem; text-align:center;">Memur Seviyeleri</h3>
+        <div class="unit-detail-card">
+          <h3>Cadet Officer</h3>
+          <p>Çaylak Polis Memuru – Eğitim ve denetim aşaması</p>
+          <ul>
+            <li>Denetimli devriye gezmek (Senior Officer ile birlikte)</li>
+            <li>Temel trafik durdurma ve kimlik kontrolü</li>
+            <li>Vatandaşlarla basit iletişim ve şikayet alma</li>
+            <li>Düşük öncelikli (Code 4) çağrılara katılma</li>
+            <li>Olay yeri güvenliği ve şerit çekme</li>
+            <li>Temel rapor yazma ve kamera kullanımı</li>
+            <li>Departman prosedürlerini öğrenme</li>
+          </ul>
+          <p style="margin-top:1rem; font-style:italic; color:var(--text-muted);">
+            Sınırlamalar: Bağımsız kovalamaca başlatamaz, silah çekemez (hayati tehlike hariç), bağımsız karar alamaz.
+          </p>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Officer</h3>
+          <p>Standart Polis Memuru – Bağımsız çalışmaya başlar</p>
+          <ul>
+            <li>Bağımsız devriye ve rutin kontroller</li>
+            <li>Orta seviye çağrılara (Code 3/2) müdahale</li>
+            <li>Trafik ihlalleri, DUI ve araç araması</li>
+            <li>Şüpheli yakalama ve gözaltı işlemi</li>
+            <li>Olay yeri delil koruma ve rapor hazırlama</li>
+            <li>Küçük çaplı suçlara müdahale (kavga, hırsızlık)</li>
+            <li>Cadet'lere rehberlik etme</li>
+          </ul>
+          <p style="margin-top:1rem; font-style:italic; color:var(--text-muted);">
+            Yetkiler: Bağımsız araç kullanımı, temel arama/sorgu, Cadet'lere yönlendirme.
+          </p>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Senior Officer</h3>
+          <p>Kıdemli Polis Memuru – Liderlik ve eğitim rolü</p>
+          <ul>
+            <li>Bağımsız ve proaktif devriye</li>
+            <li>Yüksek öncelikli çağrılara liderlik</li>
+            <li>Yüksek hızlı kovalamaca koordine etme</li>
+            <li>Cadet ve Officer'ları eğitme (FTO)</li>
+            <li>Olay yeri tam yönetimi ve delil toplama</li>
+            <li>Diğer birimlere destek ve koordinasyon</li>
+            <li>Orta-yüksek riskli müdahaleler</li>
+          </ul>
+          <p style="margin-top:1rem; font-style:italic; color:var(--text-muted);">
+            Yetkiler: Özel araç kullanımı, Cadet'lere emir verme, gelişmiş sorgu/arama yetkisi.
+          </p>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Corporal</h3>
+          <p>Çavuş Yardımcısı / Onbaşı – Saha liderliği ve küçük ekipleri yönetme</p>
+          <ul>
+            <li>Küçük ekip (2-4 kişi) devriyelerini koordine etmek</li>
+            <li>Shift sırasında düşük-orta seviye olaylara liderlik</li>
+            <li>Cadet ve Officer'lara sahada rehberlik ve değerlendirme</li>
+            <li>Detaylı olay raporları hazırlama ve üstlere sunma</li>
+            <li>Özel görevlerde (trafik operasyonu, kontrol noktası) komuta</li>
+            <li>Senior Officer'lara destek ve raporlama</li>
+            <li>Departman prosedürlerini uygulama ve denetleme</li>
+          </ul>
+          <p style="margin-top:1rem; font-style:italic; color:var(--text-muted);">
+            Yetkiler: Küçük ekip liderliği, Corporal seviyesinde arama izni onayı, Cadet performans değerlendirme.
+          </p>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Sergeant</h3>
+          <p>Çavuş – Bölüm lideri, eğitim ve operasyon koordinasyonu</p>
+          <ul>
+            <li>Bölüm (patrol ekibi) operasyonlarını yönetmek ve planlamak</li>
+            <li>Shift liderliği ve personel dağılımı</li>
+            <li>Yüksek riskli olaylarda sahada komuta (SWAT çağrısı öncesi)</li>
+            <li>Memur performans değerlendirme ve disiplin işlemleri başlatma</li>
+            <li>Departman politikalarını uygulama ve raporlama</li>
+            <li>Diğer birimlerle (Detective, SWAT) koordinasyon</li>
+            <li>Eğitim programları düzenleme ve yeni memurları yönlendirme</li>
+          </ul>
+          <p style="margin-top:1rem; font-style:italic; color:var(--text-muted);">
+            Yetkiler: Bölüm komutası, disiplin cezası önerme, özel operasyon onayı, üst seviye raporlama.
+          </p>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">LSPD'ye Nasıl Katılırım? - Başvuru Süreci</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem; border-left: 6px solid var(--primary);">
+          <ol style="text-align:left; font-size:1.15rem; line-height:1.9; padding-left:2.4rem; margin:0;">
+            <li><strong>LSPD Discord sunucusuna katıl</strong> (aşağıdaki butonla).</li>
+            <li><strong>#başvuru</strong> veya <strong>#whitelist</strong> kanalına göz at.</li>
+            <li>Başvuru formunu doldur (karakter geçmişi, neden polis olmak istediğin, RP deneyimin vb.).</li>
+            <li>Mülakat tarihini bekle – genellikle haftada 2-3 kez mülakat yapılıyor.</li>
+            <li>Mülakatı başarılı geçersen <strong>Cadet Officer</strong> eğitimine başlarsın.</li>
+            <li>Eğitimi tamamlayıp saha testlerini geçersen resmi <strong>Officer</strong> rütbesi alırsın!</li>
+            <li>Artık Los Santos sokaklarında adaleti sağlamaya hazırsın! 🚔</li>
+          </ol>
+          <div style="text-align:center; margin-top:2.5rem;">
+            <a href="https://discord.gg/xenlegal" target="_blank" class="apply-btn" style="font-size:1.6rem; padding:1.4rem 4rem;">
+              LSPD Başvurusu İçin Discord'a Git
+            </a>
+          </div>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">LSPD Birimleri</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:2rem; max-width:1000px; margin:0 auto;">
+          <div class="unit-detail-card">
+            <h3>SWAT / SİBER</h3>
+            <p>Yüksek riskli operasyonlar, rehine kurtarma, aktif tehdit, barikatlı şüpheliler, ağır silahlı çatışmalar ve özel müdahale gerektiren durumlar için uzmanlaşmış taktik birim.</p>
+            <ul style="margin-top:1rem;">
+              <li>Rehine kurtarma operasyonları</li>
+              <li>Ağır zırhlı araç kullanımı</li>
+              <li>Keskin nişancı desteği</li>
+              <li>Bina arama ve temizleme</li>
+              <li>Siber suçlara müdahale (siber birim)</li>
+            </ul>
+          </div>
+          <div class="unit-detail-card">
+            <h3>Traffic Enforcement</h3>
+            <p>Otoyol ve şehir içi trafik güvenliğinden sorumlu birim. Hız denetimi, alkollü araç kullanımı kontrolleri, trafik kazalarına müdahale, yüksek hızlı kovalamacalar ve motosikletli devriyeler bu birimin ana görevlerindendir.</p>
+            <ul style="margin-top:1rem;">
+              <li>Hız ve emniyet kemeri denetimleri</li>
+              <li>DUI (alkollü araç kullanımı) kontrolleri</li>
+              <li>Motosikletli hızlı müdahale</li>
+              <li>Kaza yeri yönetimi ve raporlama</li>
+              <li>Kontrol noktası (checkpoint) kurma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- EMS Sayfası -->
+    <div id="ems-page" class="page">
+      <div class="lspd-content">
+        <h2 class="section-title" style="margin-top:4rem;">Emergency Medical Services</h2>
+
+        <h3 style="font-size:2.2rem; margin:3rem 0 1.5rem; text-align:center;">EMS Kuralları</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem;">
+          <p style="text-align:center; margin-bottom:1.5rem;">Xen RP EMS departmanında gerçekçi ve kaliteli rol yapabilmek için aşağıdaki kurallara uymalısınız:</p>
+          <ul>
+            <li>Metagaming ve powergaming yasaktır.</li>
+            <li>Gerçekçi tıbbi rol zorunludur (hasta gibi davranın, tıbbi terimler kullanın).</li>
+            <li>Ölümcül yaralanmalarda /deathnotfound kullanımı ve rapor zorunludur.</li>
+            <li>Shift sırasında /me ve /do doğru kullanılmalıdır.</li>
+            <li>FailRP ve toxic davranışlara sıfır tolerans.</li>
+            <li>Departman içi hiyerarşi ve saygı zorunludur.</li>
+            <li>Shift sonunda tedavi raporu yazma zorunluluğu vardır.</li>
+            <li>Discord kurallarına ve sunucu genel kurallarına uyun.</li>
+          </ul>
+          <p style="margin-top:1.5rem; text-align:center; font-style:italic; color:var(--text-muted);">
+            Kurallara uymayanlar disiplin cezası alabilir veya EMS'den çıkarılabilir.
+          </p>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:5rem 0 2rem; text-align:center;">EMS Personel Seviyeleri</h3>
+        <div class="unit-detail-card">
+          <h3>Asistant Paramedic</h3>
+          <p>Asistan Paramedik – Denetimli hasta bakımı ve eğitim aşaması</p>
+          <ul>
+            <li>Denetimli hasta müdahalesi (Senior Paramedic ile birlikte)</li>
+            <li>Temel ilk yardım ve vital bulgu ölçümü</li>
+            <li>Hasta taşıma ve sedye kullanımı</li>
+            <li>Ambulans ekipmanlarını öğrenme</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Senior Paramedic</h3>
+          <p>Kıdemli Paramedik – Bağımsız hasta müdahalesi</p>
+          <ul>
+            <li>Bağımsız hasta değerlendirme ve tedavi</li>
+            <li>IV erişim, ilaç uygulama, defibrilasyon</li>
+            <li>Travma ve acil durum müdahalesi</li>
+            <li>Hasta taşıma ve hastane teslimi</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Expert Paramedic</h3>
+          <p>Uzman Paramedik – Liderlik ve eğitim rolü</p>
+          <ul>
+            <li>Zor vakalara liderlik</li>
+            <li>Yeni personeli sahada eğitme</li>
+            <li>Özel ekipman kullanımı (entübasyon vb.)</li>
+            <li>Shift koordinasyonu ve raporlama</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Associate Doctor</h3>
+          <p>Doçent Doktor – Ekip yönetimi</p>
+          <ul>
+            <li>Vardiya personeli dağılımı</li>
+            <li>Yüksek öncelikli çağrılara liderlik</li>
+            <li>Performans değerlendirme</li>
+            <li>Departman içi koordinasyon</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Deputy Chief EMS</h3>
+          <p>EMS Yardımcısı Şef – Operasyonel kararlar</p>
+          <ul>
+            <li>Eğitim programları düzenleme</li>
+            <li>Protokol güncelleme</li>
+            <li>Diğer birimlerle koordinasyon</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Chief of EMS</h3>
+          <p>EMS Şefi – Departman liderliği</p>
+          <ul>
+            <li>Tüm EMS operasyonlarının yönetimi</li>
+            <li>Stratejik kararlar</li>
+            <li>Üst yönetimle iletişim</li>
+          </ul>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">EMS Birimleri</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:2rem; max-width:1000px; margin:0 auto;">
+          <div class="unit-detail-card" style="border-color: rgba(255, 77, 77, 0.3);">
+            <h3>Critical Care / Yoğun Bakım Ekibi</h3>
+            <p>Ağır travma, çoklu kırık, büyük yanıklar, kardiyak arrest ve hayati tehlike içeren vakalarda uzmanlaşmış ileri düzey müdahale ekibi.</p>
+            <ul style="margin-top:1rem;">
+              <li>Entübasyon ve ileri hava yolu yönetimi</li>
+              <li>İleri yaşam desteği (ACLS)</li>
+              <li>Kan transfüzyonu hazırlığı</li>
+              <li>Travma cerrahisi öncesi stabilizasyon</li>
+              <li>Helikopter ambulans koordinasyonu</li>
+            </ul>
+          </div>
+          <div class="unit-detail-card" style="border-color: rgba(255, 77, 77, 0.3);">
+            <h3>Search & Rescue / Arama Kurtarma</h3>
+            <p>Deprem, sel, dağ kazası, araç altında sıkışma, boğulma ve toplu kaza gibi arama-kurtarma gerektiren olaylara özel müdahale birimi.</p>
+            <ul style="margin-top:1rem;">
+              <li>Enkaz altında hasta tespiti ve kurtarma</li>
+              <li>Halatla yüksekten kurtarma</li>
+              <li>Su altı arama-kurtarma desteği</li>
+              <li>Toplu kaza triyaj yönetimi</li>
+              <li>Özel ekipman kullanımı (Jaws of Life, termal kamera)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">EMS'e Nasıl Katılırım? - Başvuru Süreci</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem; border-left: 6px solid #ff4d4d;">
+          <ol style="text-align:left; font-size:1.15rem; line-height:1.9; padding-left:2.4rem; margin:0;">
+            <li><strong>EMS Discord kanalına katıl</strong> (butondan ulaşabilirsin).</li>
+            <li><strong>#ems-başvuru</strong> veya ilgili kanalı bul ve oku.</li>
+            <li>Başvuru formunu eksiksiz doldur (tıbbi bilgi seviyen, RP deneyimin, neden paramedik olmak istediğin vb.).</li>
+            <li>Mülakat davetini bekle – genelde hızlı geri dönüş alınıyor.</li>
+            <li>Mülakatı geçersen <strong>Trainee Paramedic</strong> olarak eğitime başlarsın.</li>
+            <li>Eğitimde pratik senaryoları ve tıbbi rolleri başarıyla tamamlarsan resmi <strong>Paramedic</strong> olursun!</li>
+            <li>Hayat kurtarmaya hazır mısın? 🚑</li>
+          </ol>
+          <div style="text-align:center; margin-top:2.5rem;">
+            <a href="https://discord.gg/xenlegal" target="_blank" class="apply-btn" style="font-size:1.6rem; padding:1.4rem 4rem; background:#ff4d4d;">
+              EMS Başvurusu İçin Discord'a Git
+            </a>
+          </div>
+        </div>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- DOJ Sayfası -->
+    <div id="doj-page" class="page">
+      <div class="lspd-content">
+        <h2 class="section-title" style="margin-top:4rem;">Department of Justice</h2>
+
+        <h3 style="font-size:2.2rem; margin:3rem 0 1.5rem; text-align:center;">DOJ Kuralları</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem;">
+          <p style="text-align:center; margin-bottom:1.5rem;">Xen RP DOJ departmanında gerçekçi ve kaliteli rol yapabilmek için aşağıdaki kurallara uymalısınız:</p>
+          <ul>
+            <li>Metagaming ve powergaming kesinlikle yasaktır.</li>
+            <li>Mahkeme süreçlerinde gerçekçi hukuk dili ve prosedür kullanılmalıdır.</li>
+            <li>Dava dosyaları ve deliller gerçekçi şekilde sunulmalıdır.</li>
+            <li>Yargıç ve savcı kararları tarafsız ve kanuna uygun olmalıdır.</li>
+            <li>Avukatlar müvekkillerine profesyonelce davranmalıdır.</li>
+            <li>Departman içi saygı ve hiyerarşi zorunludur.</li>
+            <li>Dava sonunda raporlama zorunluluğu vardır.</li>
+            <li>Sunucu ve Discord kurallarına tam uyum şarttır.</li>
+          </ul>
+          <p style="margin-top:1.5rem; text-align:center; font-style:italic; color:var(--text-muted);">
+            Kurallara uymayanlar disiplin soruşturması ve çıkarma ile karşılaşabilir.
+          </p>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:5rem 0 2rem; text-align:center;">DOJ Personel Seviyeleri</h3>
+        <div class="unit-detail-card">
+          <h3>Junior Attorney / Paralegal</h3>
+          <p>Junior Avukat / Hukuk Asistanı – Denetimli dava desteği</p>
+          <ul>
+            <li>Denetimli dava dosyası hazırlama</li>
+            <li>Senior avukatlara yardımcı olma</li>
+            <li>Temel mahkeme prosedürlerini öğrenme</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Attorney</h3>
+          <p>Avukat – Bağımsız dava takibi</p>
+          <ul>
+            <li>Bağımsız müvekkil temsil etme</li>
+            <li>Dava stratejisi geliştirme</li>
+            <li>Mahkemede savunma / iddia</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Senior Attorney</h3>
+          <p>Kıdemli Avukat – Karmaşık davalar ve mentorluk</p>
+          <ul>
+            <li>Karmaşık ve yüksek profilli davalar</li>
+            <li>Junior avukatları eğitme</li>
+            <li>Dava öncesi müzakere liderliği</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Prosecutor</h3>
+          <p>Savcı – Devlet adına dava açma ve takip</p>
+          <ul>
+            <li>Devlet adına suçlama</li>
+            <li>Delil sunumu ve çapraz sorgu</li>
+            <li>Cezai kovuşturma yönetimi</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Judge</h3>
+          <p>Hakim – Mahkeme yönetimi ve karar verme</p>
+          <ul>
+            <li>Mahkeme oturumlarını yönetme</li>
+            <li>Delil kabul/reddetme</li>
+            <li>Hüküm ve ceza tayini</li>
+          </ul>
+        </div>
+        <div class="unit-detail-card">
+          <h3>Chief Judge / DOJ Director</h3>
+          <p>Baş Hakim / DOJ Direktörü – Departman liderliği</p>
+          <ul>
+            <li>DOJ operasyonlarının genel yönetimi</li>
+            <li>Politika belirleme</li>
+            <li>Üst yönetimle koordinasyon</li>
+          </ul>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">DOJ Birimleri</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; max-width: 1100px; margin: 0 auto;">
+          <div class="unit-detail-card" style="border-color: rgba(255, 170, 0, 0.3);">
+            <h3>Prosecution Division / Savcılık Birimi</h3>
+            <p>Devlet adına suçlama, dava açma, delil sunumu ve ceza kovuşturması süreçlerini yürüten ana birim.</p>
+            <ul style="margin-top:1rem;">
+              <li>Cezai soruşturma dosyası hazırlama</li>
+              <li>Mahkemede iddia makamı olarak temsil</li>
+              <li>Plea bargain (suç kabul anlaşması) müzakereleri</li>
+              <li>Ağır suçlar (cinayet, organize suç) takibi</li>
+              <li>Polis ile koordineli operasyonel destek</li>
+            </ul>
+          </div>
+          <div class="unit-detail-card" style="border-color: rgba(255, 170, 0, 0.3);">
+            <h3>Public Defender's Office / Kamu Savunma Bürosu</h3>
+            <p>Maddi durumu yetersiz sanıklara ücretsiz avukatlık hizmeti sunan, adil yargılanma hakkını koruyan birim.</p>
+            <ul style="margin-top:1rem;">
+              <li>Ücretsiz müvekkil ataması ve temsil</li>
+              <li>Savunma stratejisi geliştirme</li>
+              <li>Delil itirazı ve usul hatalarının tespiti</li>
+              <li>Temyiz süreci yönetimi</li>
+              <li>Alternatif cezalar (toplum hizmeti, denetimli serbestlik) önerisi</li>
+            </ul>
+          </div>
+          <div class="unit-detail-card" style="border-color: rgba(255, 170, 0, 0.3);">
+            <h3>Judicial Administration / Yargı İdaresi</h3>
+            <p>Mahkeme süreçlerinin düzenli işlemesi, duruşma takvimi, evrak yönetimi ve yargıç koordinasyonunu sağlayan idari birim.</p>
+            <ul style="margin-top:1rem;">
+              <li>Dava dosyası arşivleme ve takip</li>
+              <li>Duruşma salonu yönetimi</li>
+              <li>Jüri seçimi koordinasyonu</li>
+              <li>Yargıçlar arası görev dağılımı</li>
+              <li>Adli sicil kaydı güncelleme</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:2.8rem; margin:6rem 0 2rem; text-align:center;">DOJ'ye Nasıl Katılırım? - Başvuru Süreci</h3>
+        <div class="unit-detail-card" style="max-width:900px; margin:0 auto 4rem; border-left: 6px solid #ffaa00;">
+          <ol style="text-align:left; font-size:1.15rem; line-height:1.9; padding-left:2.4rem; margin:0;">
+            <li><strong>DOJ Discord sunucusuna katıl</strong> (butonla erişim sağla).</li>
+            <li><strong>#doj-başvuru</strong> veya <strong>#avukatlık-whitelist</strong> kanalını incele.</li>
+            <li>Başvuru formunu doldur (hukuk bilgisi, RP deneyimi, hangi rolde olmak istediğin – avukat/savcı/hakim vb.).</li>
+            <li>Yazılı başvuru incelemesi + mülakat davetini bekle.</li>
+            <li>Mülakatı geçersen <strong>Junior Attorney</strong> veya eşdeğer seviyeden başlarsın.</li>
+            <li>Eğitim ve deneme davalarını başarıyla tamamlarsan resmi pozisyon alırsın!</li>
+            <li>Adalet terazisini sen dengede tutmaya hazır mısın? ⚖️</li>
+          </ol>
+          <div style="text-align:center; margin-top:2.5rem;">
+            <a href="https://discord.gg/xenlegal" target="_blank" class="apply-btn" style="font-size:1.6rem; padding:1.4rem 4rem; background:#ffaa00; color:#000;">
+              DOJ Başvurusu İçin Discord'a Git
+            </a>
+          </div>
+        </div>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- Galeri Sayfası -->
+    <div id="gallery-page" class="page">
+      <h2 class="section-title" style="margin:8rem 0 5rem;">LSPD Galeri</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395401319736414259/1473741618765889579/samo_4.png?ex=69975056&is=6995fed6&hm=62adf9236ea913d8792c1c42b08cf5fa7a522dacce2ddf7ec954358922002fdf&" alt="Gece Devriyesi">
+          <div class="gallery-caption">LSPD - Özel Baskın</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1473316197964714067/1473326930559373476/image.png?ex=6995ce21&is=69947ca1&hm=2c82e119cfe0e39487c1d8b31893d11ef45ff0261741c8fae4eb039664f5c388&" alt="Departman Sefiri">
+          <div class="gallery-caption">Tek Kurt – Departman Kaplanı</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395401319736414259/1473741596053733398/samo_3.png?ex=69975051&is=6995fed1&hm=40a7b19d60aa8410512cc12d47df99297ca07a2afbfea5103d83b0c519051f43&" alt="Departman Sefiri">
+          <div class="gallery-caption">LSPD - Yanlış An</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1473316197964714067/1473326930559373476/image.png?ex=6995ce21&is=69947ca1&hm=2c82e119cfe0e39487c1d8b31893d11ef45ff0261741c8fae4eb039664f5c388&" alt="Departman Sefiri">
+          <div class="gallery-caption">Tek Kurt – Departman Kaplanı</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395401319736414259/1465133989353357475/image.png?ex=6996fb1b&is=6995a99b&hm=0fb82d953c3ec1665418249c6a0183c69848b653a6f38312565fc158e0798d38&" alt="Gece Devriyesi">
+          <div class="gallery-caption">LSPD Ekibi – Maddex Ekip</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395401319736414259/1462064104645722172/image.png?ex=699704ce&is=6995b34e&hm=0edb49f1bb08bd0150876465a51571c40498485531225428288dd3a1ffee0dc3&" alt="Gece Devriyesi">
+          <div class="gallery-caption">LSPD Ekibi – Narkotik Ekip</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395401319736414259/1456848958251860141/image.png?ex=699680d2&is=69952f52&hm=541e94ebfd29f7b135cbbc3c29cadc5e6360cfcc489f06859cd74464de6a1cfc&" alt="Gece Devriyesi">
+          <div class="gallery-caption">LSPD Ekibi – Tam Tehçizat Hazır</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1468015560712388770/image.png?ex=699447c8&is=6992f648&hm=baaa2ad155f866f4fd07fa9ec26d48afb0bf45c069b487691188996e2ca0c153&" alt="Gece Devriyesi">
+          <div class="gallery-caption">Gece Devriyesi – Yağmur Altında Ekip</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://media.discordapp.net/attachments/1473316197964714067/1473326931607945439/image_2.png?ex=6995ce21&is=69947ca1&hm=b733161563d29152fd1aa4b6e3435b873890f595f5a6b6b5c915dab90e27b15a&=&format=webp&quality=lossless&width=1768&height=749" alt="Kurtarıcılar">
+          <div class="gallery-caption">Departman Kurtarıcıları – Ölüm Takımı</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1405331266244448298/1473331102465790052/image.png?ex=6995d203&is=69948083&hm=84351d13cb79c30b681595101c9e7ebf7169a0353892db5605351ff206306865&" alt="Ağır Abiler 2+1">
+          <div class="gallery-caption">Ağır Abiler – 2+1</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1405331266244448298/1473330947515613204/image.png?ex=6995d1df&is=6994805f&hm=13d587c99c37e71696c3c07e6ee0b6ad85f14c47e77f8aa6ebd4f654678807b2&" alt="Gün Batımındaki Ağabeyler">
+          <div class="gallery-caption">Çift Tabanca – Gün Batımı</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://media.discordapp.net/attachments/1395399866074665010/1470540412979773460/file_000000000c2c720abd1a1a3ca30570a8.png?ex=69958e3b&is=69943cbb&hm=c51ad53df454ce36263d6232f8f76cc0b58b73318c9063978e60ba3c33665bbd&=&format=webp&quality=lossless&width=1376&height=917" alt="Gece Nöbeti">
+          <div class="gallery-caption">LSPD – Gölgelerde Adalet</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1468020595454382263/image.png?ex=69944c78&is=6992faf8&hm=a16fc3981560c697414c8600fcb3f55009b8c32582e31bcf9d0c93781b0b6c39&" alt="Motosikletli Polisler">
+          <div class="gallery-caption">Motosikletli Devriye – Yağmurlu Gece</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1468260824186355722/image.png?ex=69948373&is=699331f3&hm=779832adad6807b0356f5d60227ee16061d4993d3ca58cc92c286c7da364c7f6&" alt="SWAT Ekip">
+          <div class="gallery-caption">SWAT / Heavy Birim – Ay Işığı Altında</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1470533172164038828/file_000000004c687243a14a67e139ddb79d.png?ex=699435fd&is=6992e47d&hm=e4707d6a1eb3dc76706a8cee7a19d07a1236504e9ded873b951adc47738db37b&" alt="Helikopterli Ekip">
+          <div class="gallery-caption">Helikopter Destek Ekibi – Hazır Durum</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1470827643900399758/image.png?ex=6993f6bc&is=6992a53c&hm=d3a678e35c692a5bd026442901f1debb74cea300eee936312014992bdaaa99bb&" alt="Ekip Fotoğrafı">
+          <div class="gallery-caption">LSPD Ekibi – Gece Operasyonu</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1470907031291429090/image.png?ex=699440ac&is=6992ef2c&hm=489f556a2bea9adc1db1deb33cefa56567c71ca14656c9f2e44e16fe0dd2e935&" alt="Devriye">
+          <div class="gallery-caption">Devriye Aracı – Sokak Kontrolü</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1470911504697004083/image.png?ex=699444d6&is=6992f356&hm=3747f9718fdd414fcdccc1bc991a5a0416dfe36ec7cf8b093fc2ce5236bd7106&" alt="Ekip">
+          <div class="gallery-caption">LSPD Ekibi – Gece Vardiyası</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1471057942680703087/image.png?ex=69942478&is=6992d2f8&hm=c2f4b2eed20e1941e45f51b1af7af9a59ec0b6143435bc5909b36b26580c4bfc&" alt="Operasyon">
+          <div class="gallery-caption">Yüksek Riskli Operasyon – Hazır Ekip</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1471917214914445496/image.png?ex=6993f8fa&is=6992a77a&hm=934e42c69d59be805613006be22d5ab8038086fce954a9dfe27cea1b6c756305&" alt="Ekip Fotoğrafı">
+          <div class="gallery-caption">LSPD Ekibi – Gece Hazırlığı</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://cdn.discordapp.com/attachments/1395399866074665010/1466899018520068277/Ekran_goruntusu_2026-01-26_195402.png?ex=69942c6b&is=6992daeb&hm=f587553e9b6f226858a8c0d0477e4f9c8725f38011fa1fb250b80370d1c4d424&" alt="Devriye">
+          <div class="gallery-caption">Trafik Devriyesi – Sokak Kontrolü</div>
+        </div>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- Personeller Sayfası -->
+    <div id="personnel-page" class="page">
+      <h2 class="section-title" style="margin:6rem 0 4rem;">LSPD Personel Kadrosu</h2>
+
+      <div class="captain-section" style="max-width: 900px; margin: 0 auto 6rem; text-align: center;">
+        <div class="captain-rozet">
+          <div class="rozet-container" style="background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6); animation: glowing 3.2s ease-in-out infinite alternate; color: white; border: 1px solid #60a5fa88; font-size: 1.1rem; padding: 1.3rem 3rem;">
+            <span style="font-weight:900; letter-spacing: 1.2px;">EYALET ŞEFİ</span>
+            JACK DION
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem; margin-top: 2.2rem;">
+          <div class="captain-rozet">
+            <div class="rozet-container">
+              LSPD KAPTANI
+              <span class="rozet-num">[260]</span>
+              NATASHA PERNANDEZ
+            </div>
+          </div>
+
+          <div class="captain-rozet">
+            <div class="rozet-container">
+              LSPD KAPTANI
+              <span class="rozet-num">[270]</span>
+              ALBERT ROMANO
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section style="padding:0 5%; max-width:1400px; margin:0 auto 8rem;">
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Senior Lieutenant</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[300] Denzel Lee</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Lieutenant</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[350] Mark Winters</li>
+            <li>[351] Fernando Randy</li>
+            <li>[352] Boris Miller</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Senior Sergeant</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[400] Micheal Ross</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Sergeant</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[450] Wezz Kenth</li>
+            <li>[451] Jack Brian</li>
+            <li>[452] Jason Hawkins</li>
+            <li>[453] Sany Axel</li>
+            <li>[454] Leo Martinez</li>
+            <li>[455] William Stone</li>
+            <li>[456] Lernidc Ramirez</li>
+            <li>[457] Staven Juarez</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Corporal</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[550] Erwin Marquez</li>
+            <li>[551] Kenyon Rex</li>
+            <li>[552] Leon S Spooky</li>
+            <li>[553] Kacchan Pildo</li>
+            <li>[554] Marco Rossi</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Senior Police Officer III</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[600] Wet Gaviria</li>
+            <li>[601] Ken Marcus</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Senior Police Officer II</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; font-size:1.1rem;">
+            <li>[650] Kade Sadiva</li>
+            <li>[651] Boris Hawkins</li>
+            <li>[652] Lara Carper</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Police Officer III</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; columns:2; column-gap:2rem; font-size:1.1rem;">
+            <li>[700] Brice Stern</li>
+            <li>[701] Michael Carlone</li>
+            <li>[702] Alexander Cole</li>
+            <li>[703] Martin Anderson</li>
+            <li>[704] James Zane</li>
+            <li>[705] Evan Diego</li>
+            <li>[706] Scoot Carl</li>
+            <li>[707] Tommy Miller</li>
+            <li>[708] Leon Kendy</li>
+            <li>[709] Carter Wilson</li>
+            <li>[750] Herry Samuel</li>
+            <li>[751] Nathan Stone</li>
+            <li>[752] Con White</li>
+            <li>[753] Zwice Kent</li>
+            <li>[754] Maxim Legna</li>
+            <li>[755] Dufloth Prime</li>
+            <li>[756] Sydney Amber</li>
+            <li>[757] Rodrigo Rown</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Police Officer II</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; columns:2; column-gap:2rem; font-size:1.1rem;">
+            <li>[800] Alex Muncho</li>
+            <li>[801] Ryan Cole</li>
+            <li>[802] Noah Rogers</li>
+            <li>[803] Magnus Falkner</li>
+            <li>[804] Wade Morgan</li>
+            <li>[805] Diablo Walker</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Police Officer I</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; columns:2; column-gap:2rem; font-size:1.1rem;">
+            <li>[850] Milena Brian</li>
+            <li>[851] Xhavis Neth</li>
+            <li>[852] Jack Winston</li>
+            <li>[853] Jamel Jac</li>
+            <li>[854] Benjamin Brown</li>
+            <li>[855] Daniel Brown</li>
+            <li>[856] Jose Alvedore</li>
+            <li>[857] James Brown</li>
+            <li>[858] William Aft</li>
+            <li>[860] Damien Bennet</li>
+            <li>[861] Samuel Jaydn</li>
+            <li>[862] Benjamin Daniel</li>
+            <li>[863] Chester Shinoda</li>
+          </ul>
+        </div>
+
+        <h3 class="section-title" style="font-size:2.8rem; margin:4rem 0 2rem;">Cadet Officer</h3>
+        <div class="unit-detail-card">
+          <ul style="list-style:none; padding:0; columns:2; column-gap:2rem; font-size:1.1rem;">
+            <li>[900] Mike Nostra</li>
+            <li>[901] Jack Dunham</li>
+            <li>[902] Adrian William</li>
+            <li>[903] Hinako Yamaoka</li>
+            <li>[904] Antony Jackson</li>
+            <li>[905] Adam Rig</li>
+            <li>[906] Lucas Dias</li>
+            <li>[907] Marker Peters</li>
+            <li>[909] Sergei Martinez</li>
+            <li>[910] Drake Campbell</li>
+            <li>[912] Mila Rossi</li>
+            <li>[917] Logan Pierce</li>
+            <li>[919] Brian Mercy</li>
+            <li>[922] Tyson Mark</li>
+            <li>[924] Archie Tanaka</li>
+            <li>[925] Alex Rossi</li>
+            <li>[926] Flexx Stone</li>
+          </ul>
+        </div>
+      </section>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- Medya & Press Sayfası -->
+    <div id="media-page" class="page">
+      <div class="lspd-content" style="max-width: 1100px; margin: 0 auto; padding: 2rem 5%;">
+        <h2 class="section-title" style="margin: 6rem 0 4rem;">Medya & Press</h2>
+        
+        <p style="text-align: center; font-size: 1.3rem; color: var(--text-muted); margin-bottom: 4rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+          Xen Legal sunucusundan öne çıkan olaylar, büyük operasyonlar, mahkeme kararları, tutuklama kayıtları ve topluluk içerikleri burada yer alıyor.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-bottom: 6rem;">
+          <div class="unit-detail-card" style="overflow: hidden; position: relative;">
+            <div style="height: 180px; background: linear-gradient(135deg, #0a84ff33, #0855a833); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary);">
+              <img src="https://media.discordapp.net/attachments/1395401319736414259/1445066445854867600/image.png?ex=69967c40&is=69952ac0&hm=e02393198e477e1b5a862abe6353d36c7940f45eae59d8325cfeef512e1c8cd1&format=webp&quality=lossless&width=1617&height=856&" alt="SWAT Operasyonu" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: var(--primary); margin-bottom: 0.8rem;">Büyük SWAT Operasyonu: "Kırmızı Şafak"</h3>
+              <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">
+                12 şüpheli, 4 rehine ve ağır silahlı çatışma... LSPD SWAT ekibi 45 dakikada operasyonu başarıyla tamamladı.
+              </p>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Tarih: 15 Şubat 2026 • Kaynak: LSPD Basın Bürosu
+              </div>
+              <a href="#" class="btn" style="font-size: 1rem; padding: 0.8rem 1.8rem;">Detayları Oku</a>
+            </div>
+          </div>
+
+          <div class="unit-detail-card" style="overflow: hidden; position: relative;">
+            <div style="height: 180px; background: linear-gradient(135deg, #ff4d4d33, #cc000033); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #ff4d4d;">
+              [EMS Kurtarma Görüntüsü]
+            </div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: #ff4d4d; margin-bottom: 0.8rem;">EMS Mucizesi: 3 Katlı Düşüşten Kurtuluş</h3>
+              <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">
+                Motosiklet kazası sonrası ağır yaralı vatandaş, EMS ekibi tarafından 18 dakika içinde hastaneye ulaştırıldı.
+              </p>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Tarih: 10 Şubat 2026 • Kaynak: EMS Raporu
+              </div>
+              <a href="#" class="btn" style="font-size: 1rem; padding: 0.8rem 1.8rem; background:#ff4d4d;">İzle / Oku</a>
+            </div>
+          </div>
+
+          <div class="unit-detail-card" style="overflow: hidden; position: relative;">
+            <div style="height: 180px; background: linear-gradient(135deg, #ffaa0033, #cc880033); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #ffaa00;">
+              <img src="https://cdn.discordapp.com/attachments/1472988319406362787/1473722708176146573/doj.png?ex=69973eba&is=6995ed3a&hm=38e6fc38650235e8c06d1c4a0dc724c2cb884f8e452d2c8d1fca2095340edd3d&" alt="Mahkeme Salonu" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 1.5rem;">
+              <h3 style="color: #ffaa00; margin-bottom: 0.8rem;">Yüksek Profilli Dava: 25 Yıl Hapis</h3>
+              <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">
+                Organize suç örgütü lideri, DOJ tarafından yargılandı ve ağırlaştırılmış müebbet cezası aldı.
+              </p>
+              <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Tarih: 8 Şubat 2026 • Hakim: Jimi Hendrix
+              </div>
+              <a href="#" class="btn" style="font-size: 1rem; padding: 0.8rem 1.8rem; background:#ffaa00; color:#000;">Karar Metni</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin: 4rem 0;">
+          <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">
+            Daha fazla haber, video ve basın açıklaması için Discord'daki #basin-odasi kanalını ziyaret edebilirsiniz.
+          </p>
+          <a href="https://discord.gg/xenrp" target="_blank" class="btn btn-outline" style="font-size: 1.3rem; padding: 1rem 3rem;">
+            Discord'a Git → #basin-odasi
+          </a>
+        </div>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+
+    <!-- SSS Sayfası -->
+    <div id="faq-page" class="page">
+      <div class="lspd-content" style="max-width: 1000px; margin: 0 auto; padding: 2rem 5%;">
+        <h2 class="section-title" style="margin: 5rem 0 3rem;">Sık Sorulan Sorular</h2>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <div class="faq-question">Whitelist nasıl alınır?</div>
+            <div class="faq-answer">
+              Birim sayfalarındaki başvuru adımlarını takip edin. Discord'da ilgili kanal (#başvuru veya #whitelist) üzerinden form doldurup mülakata katılmanız gerekiyor. Her birim için süreç biraz farklıdır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Yaş sınırı var mı?</div>
+            <div class="faq-answer">
+              Genellikle 16+ kabul ediyoruz ancak 18 yaş altı oyuncular için veli izni ve daha sıkı denetim uygulanır. Disiplin ve olgun RP performansı daha önemlidir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Shift zorunluluğu nedir?</div>
+            <div class="faq-answer">
+              Haftada en az 2-3 shift (toplam 4-6 saat) önerilir. Ancak aktiflikten ziyade kaliteli rol yapımı ön plandadır. Uzun süre aktif olamıyorsanız üstlerinize haber vermeniz yeterlidir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Hangi birim daha kolay kabul alır?</div>
+            <div class="faq-answer">
+              Genelde LSPD daha çok başvuru alır ve rekabet yüksektir. EMS ve DOJ biraz daha az başvuru gördüğü için şansınız artabilir – ama her birimde kalite aranır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Metagaming nedir, örnek verir misin?</div>
+            <div class="faq-answer">
+              OOC (out of character) bilgiyi IC (in character) kullanmaktır. Örnek: Discord'dan birinin konumunu öğrenip oyunda direkt oraya gitmek metagaming'dir ve ağır cezalandırılır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Başvurum reddedilirse ne yapmalıyım?</div>
+            <div class="faq-answer">
+              Geri bildirim isteyin (mülakatta veya ticket açarak). Eksiklerinizi giderip 1-2 hafta sonra tekrar başvurabilirsiniz. Reddedilmek dünyanın sonu değil – tecrübe kazandırır.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Sunucuya nasıl bağlanırım?</div>
+            <div class="faq-answer">
+              Ana sayfadaki "Oyuna Bağlan" butonuna tıklayın veya F8 konsoluna <code>connect play.xenroleplay.com</code> yazın.
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 4rem; font-style: italic; color: var(--text-muted);">
+          Sorunuz burada yoksa Discord'dan ticket açmaktan çekinmeyin!
+        </p>
+      </div>
+      <a onclick="showPage('home')" class="back-btn">Ana Sayfaya Dön</a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Xen Legal • Tüm hakları saklıdır.
+    <div class="discord-links">
+      <a href="https://discord.gg/xenlegal" target="_blank">LSPD Discord</a>
+      <a href="https://discord.gg/xenrp" target="_blank">Sunucu Discord</a>
+    </div>
+  </footer>
+
+  <script>
+    const logoElement = document.getElementById('dynamic-logo');
+    function updateLogo(text) {
+      if (logoElement) logoElement.textContent = text;
+    }
+    function showPage(pageId) {
+      document.body.classList.remove('ems-mode', 'doj-mode', 'lspd-mode');
+      updateLogo("XEN LEGAL");
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId + '-page').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showUnit(unit) {
+      document.body.classList.remove('ems-mode', 'doj-mode', 'lspd-mode');
+      let logoText = "XEN LEGAL";
+      if (unit === 'ems') {
+        logoText = "XEN EMS";
+        document.body.classList.add('ems-mode');
+      } else if (unit === 'doj') {
+        logoText = "XEN DOJ";
+        document.body.classList.add('doj-mode');
+      } else if (unit === 'lspd') {
+        logoText = "XEN LSPD";
+        document.body.classList.add('lspd-mode');
+      }
+      updateLogo(logoText);
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(unit + '-page').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function updatePlayers() {
+      try {
+        const res = await fetch('https://play.xenroleplay.com/players.json');
+        const data = await res.json();
+        document.getElementById('playerCount').textContent = Array.isArray(data) ? data.length : '0';
+      } catch(e) {
+        document.getElementById('playerCount').textContent = 'Online';
+      }
+    }
+    updatePlayers();
+    setInterval(updatePlayers, 45000);
+    updateLogo("XEN LEGAL");
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+          const item = question.parentElement;
+          item.classList.toggle('active');
+        });
+      });
+    });
+  </script>
+      <!-- Lightbox - Resimlere tıkladığımızda büyük halde gösteren kutu -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content">
+    
+    <!-- Büyük resim buraya gelecek -->
+    <img id="lightbox-img" src="" alt="Büyük resim">
+  </div>
+</div>
+    <script>
+// Lightbox'ı açma fonksiyonu
+function openLightbox(src) {
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  
+  img.src = src;                      // tıkladığın resmin yolunu büyük resme koy
+  lightbox.classList.add('show');     // lightbox'ı görünür yap
+  document.body.style.overflow = 'hidden'; // sayfayı kaydırmayı engelle (kullanıcı odaklansın)
+}
+
+// Lightbox'ı kapatma fonksiyonu
+function closeLightbox(e) {
+  const lightbox = document.getElementById('lightbox');
+  
+  // Ya ×'e tıklanmış ya da karanlık arka plana tıklanmışsa kapat
+  if (!e || e.target.id === 'lightbox' || e.target.classList.contains('close-lightbox')) {
+    lightbox.classList.remove('show');
+    document.body.style.overflow = 'auto'; // kaydırmayı geri aç
+  }
+}
+
+// Sayfa yüklendiğinde tüm galeri resimlerine tıklama olayı ekle
+document.addEventListener('DOMContentLoaded', function() {
+  // Sadece gallery-page içindeki resimleri seçiyoruz
+  const galleryImages = document.querySelectorAll('#gallery-page .gallery-item img');
+  
+  galleryImages.forEach(function(img) {
+    img.addEventListener('click', function() {
+      openLightbox(this.src);  // resmin src'sini (yolunu) openLightbox'a gönder
+    });
+  });
+});
+// Preloader'ı ZORLA minimum 2.5 saniye göster, sonra yavaşça gizle
+window.addEventListener('load', function() {
+  const preloader = document.getElementById('preloader');
+  
+  if (preloader) {
+    // Minimum 2500 milisaniye (2.5 saniye) bekle
+    setTimeout(function() {
+      // Yavaşça solsun
+      preloader.classList.add('hidden');
+      
+      // Solma animasyonu bitince (0.7 saniye) tamamen kaldır
+      setTimeout(function() {
+        preloader.style.display = 'none';
+       // Preloader tamamen gizlenince typing animasyonu başlasın
+const heroText = document.getElementById('heroText');
+if (heroText) {
+  heroText.innerHTML = '';  // ← çok önemli: önceki yazı kalıntısı olmasın, temiz başlasın
+  const text = "XEN LEGAL";
+  let i = 0;
+  
+  function typeWriter() {
+    if (i < text.length) {
+      heroText.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 65);  // 65 = yazma hızı (daha yavaş istersen 80-100 yap)
+    } else {
+      heroText.classList.add('complete');  // neon pulse efekti başlasın
+    }
+  }
+  
+  setTimeout(typeWriter, 400);  // preloader gidince 0.4 saniye bekle, sonra yazmaya başla
+}
+      }, 700);
+    }, 2500);   // ← buradaki sayı = kaç saniye kalacak (2500 = 2.5 saniye)
+  }
+});
+</script>
+</body>
+</html>
